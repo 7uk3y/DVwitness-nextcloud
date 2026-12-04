@@ -1,0 +1,4 @@
+*.orig
+*.tar.gz
+*.asc
+.DS_Store
