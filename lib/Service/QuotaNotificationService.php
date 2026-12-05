@@ -25,15 +25,31 @@ class QuotaNotificationService {
             $used = (int)($witnessResult['seals_used'] ?? 0);
             $max = (int)($witnessResult['max_objects'] ?? 500);
             $notifiedForMax = (int)$this->config->getAppValue('deepvault', 'notified_90_max', '0');
-            if ($notifiedForMax >= $max && $max > 0) {
-                return;
+            if ($notifiedForMax < $max || $max <= 0) {
+                $this->config->setAppValue('deepvault', 'notified_90_max', (string)$max);
+                $this->dispatch('quota_warning', 'quota90-' . $max, [
+                    'used' => $used,
+                    'max' => $max,
+                ], $triggerUid);
             }
-            $this->config->setAppValue('deepvault', 'notified_90_max', (string)$max);
-            $this->dispatch('quota_warning', 'quota90-' . $max, [
-                'used' => $used,
-                'max' => $max,
-            ], $triggerUid);
         }
+
+        if (!empty($witnessResult['trial_expiring_soon']) && isset($witnessResult['trial_days_remaining'])) {
+            $this->notifyTrialExpiring((int)$witnessResult['trial_days_remaining'], $triggerUid);
+        }
+    }
+
+    public function notifyTrialExpiring(int $daysRemaining, ?string $triggerUid = null): void {
+        if ($daysRemaining > 4) {
+            return;
+        }
+        if ($this->config->getAppValue('deepvault', 'notified_trial_expiry', '0') === '1') {
+            return;
+        }
+        $this->config->setAppValue('deepvault', 'notified_trial_expiry', '1');
+        $this->dispatch('trial_expiring', 'trial-expiring', [
+            'days' => max(0, $daysRemaining),
+        ], $triggerUid);
     }
 
     private function dispatch(string $subject, string $objectId, array $params, ?string $triggerUid): void {

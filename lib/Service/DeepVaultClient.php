@@ -10,6 +10,7 @@ use OCP\IUser;
 class DeepVaultClient {
     private IClientService $clientService;
     private IConfig $config;
+    private ?int $lastTrialDaysRemaining = null;
 
     public function __construct(IClientService $clientService, IConfig $config) {
         $this->clientService = $clientService;
@@ -119,7 +120,13 @@ class DeepVaultClient {
 
         return is_array($decoded) ? $decoded : [];
       }
+
+    public function getLastTrialDaysRemaining(): ?int {
+        return $this->lastTrialDaysRemaining;
+    }
+
     public function getStatuses(array $subjectIds, string $actorId): array {
+        $this->lastTrialDaysRemaining = null;
         $endpoint = $this->getEndpoint();
         $apiKey = $this->getApiKey();
         if (empty($apiKey) || empty($subjectIds)) {
@@ -138,6 +145,11 @@ class DeepVaultClient {
                 'subject_ids' => array_values($subjectIds),
             ]),
         ]);
+
+        $daysHeader = trim($response->getHeader('X-DeepVault-Trial-Days-Remaining'));
+        if ($daysHeader !== '' && is_numeric($daysHeader)) {
+            $this->lastTrialDaysRemaining = (int)$daysHeader;
+        }
 
         return json_decode($response->getBody(), true) ?? [];
     }

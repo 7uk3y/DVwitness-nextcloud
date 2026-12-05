@@ -50,6 +50,21 @@ class Notifier implements INotifier {
             return $notification;
         }
 
+        if ($notification->getSubject() === 'trial_expiring') {
+            $days = max(0, (int)($params['days'] ?? 0));
+            $subject = $days === 0
+                ? 'DeepVault free trial ends today'
+                : 'DeepVault free trial ends in {days} day(s)';
+            $notification->setRichSubject(
+                $subject,
+                ['days' => ['type' => 'highlight', 'id' => (string)$days, 'name' => (string)$days]]
+            );
+            $notification->setRichMessage(
+                'Upgrade to Pro in Administration -> Security -> DeepVault to continue sealing new documents without interruption. Existing dossiers and CSV exports always remain accessible.'
+            );
+            return $notification;
+        }
+
         throw new \InvalidArgumentException('Unknown notification subject');
     }
 }

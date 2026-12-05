@@ -130,6 +130,11 @@ class WitnessController extends Controller {
         try {
             $raw = $this->client->getStatuses(array_keys($subjectToFile), $actorUuid);
 
+            $trialDays = $this->client->getLastTrialDaysRemaining();
+            if ($trialDays !== null && $trialDays <= 4) {
+                $this->quotaNotifier->notifyTrialExpiring($trialDays, $user->getUID());
+            }
+
             $result = [];
             $userFolder = $this->rootFolder->getUserFolder($user->getUID());
             foreach ($subjectToFile as $subjectUuid => $fidInt) {
