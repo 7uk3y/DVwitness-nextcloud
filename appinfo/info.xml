@@ -3,7 +3,7 @@
     <id>deepvault</id>
     <name>DeepVault Witness</name>
     <namespace>DeepVault</namespace>
-    Provides technical controls (using **FIPS 180-4 SHA-256** cryptographic hashing and forward-linked audit chains) supporting **FDA 21 CFR Part 11**, **GxP** (GMP/GLP/GCP), **ISO 9001**, **AS9100** (Aerospace), **CMMC / NIST SP 800-171**, **FINRA**, **SOX**, and **Proof of Delivery** recordkeeping workflows.
+    <summary>Tamper-evident 3rd-party cryptographic witness and drift detection for Nextcloud files and LibreSign.</summary>
     <description>DeepVault Witness turns Nextcloud into a tamper-evident compliance witness. Seal files manually from the Files explorer or automatically whenever a document is signed in LibreSign—anchoring SHA-256 hashes, signer attestations, and timestamps into an external, forward-linked cryptographic ledger.
 
 **Why an Independent 3rd-Party Witness?**
@@ -23,7 +23,7 @@ DeepVault eliminates that doubt with **out-of-band cryptographic witnessing**: e
 
 **Compliance Alignment**
 
-Provides technical controls supporting **FDA 21 CFR Part 11**, **ISO 9001**, **CMMC**, **SOX**, and **Proof of Delivery** recordkeeping workflows.
+Provides technical controls (using **FIPS 180-4 SHA-256** cryptographic hashing and forward-linked audit chains) supporting **FDA 21 CFR Part 11**, **GxP** (GMP/GLP/GCP), **ISO 9001**, **AS9100** (Aerospace), **CMMC / NIST SP 800-171**, **FINRA**, **SOX**, and **Proof of Delivery** recordkeeping workflows.
 
 **Plans &amp; External Service Notice**
 
