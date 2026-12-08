@@ -38,8 +38,8 @@ Provides technical controls (using **FIPS 180-4 SHA-256** cryptographic hashing 
     <website>https://getdeepvault.com</website>
     <bugs>https://github.com/7uk3y/DVwitness-nextcloud/issues</bugs>
     <documentation>
-        <user>https://getdeepvault.com</user>
-        <admin>https://getdeepvault.com</admin>
+        <user>https://github.com/7uk3y/DVwitness-nextcloud/blob/main/docs/ADMIN_GUIDE.md#4-user-workflow--drift-detection</user>
+        <admin>https://github.com/7uk3y/DVwitness-nextcloud/blob/main/docs/ADMIN_GUIDE.md</admin>
     </documentation>
     <screenshot>https://getdeepvault.com/screenshots/nextcloud-files-shields.png</screenshot>
     <screenshot>https://getdeepvault.com/screenshots/nextcloud-dossier-drift.png</screenshot>
