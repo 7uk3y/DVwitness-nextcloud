@@ -132,11 +132,19 @@
                 }
             }
             btn.dataset.lastFileId = fileId;
+            const shieldColor = info.drifted ? '#c53030' : '#22c55e';
+            btn.style.setProperty('color', shieldColor, 'important');
+            btn.style.setProperty('opacity', '1', 'important');
+            const iconSpan = btn.querySelector('.icon-vue');
+            if (iconSpan) iconSpan.style.setProperty('color', shieldColor, 'important');
+            const svg = btn.querySelector('svg');
+            if (svg) {
+                svg.style.setProperty('color', shieldColor, 'important');
+                svg.style.setProperty('fill', shieldColor, 'important');
+            }
             if (info.drifted) {
-                btn.style.color = '#c53030';
                 btn.title = 'DRIFT DETECTED: File modified since last seal (' + info.last_sealed_at + ') — Click to inspect Dossier';
             } else {
-                btn.style.color = '#2f855a';
                 btn.title = 'Sealed (' + info.seal_count + 'x, last: ' + info.last_sealed_at + ') — Click to open Verification Dossier';
             }
         } else {
@@ -238,7 +246,7 @@
 
     document.addEventListener('click', function (e) {
         const row = e.target.closest('tr[data-cy-files-list-row]');
-        const trigger = e.target.closest('.files-list__row-actions .action-item:last-child, button[aria-haspopup="menu"]');
+        const trigger = e.target.closest('.files-list__row-actions .action-item:last-child, button[aria-haspopup="menu"], button[aria-expanded]');
         if (row && trigger && !row.querySelector('.folder-icon')) {
             lastMenuTrigger = {
                 row: row,
@@ -246,7 +254,7 @@
                 fileName: row.getAttribute('data-cy-files-list-row-name') || 'file',
                 ts: Date.now()
             };
-            setTimeout(injectMenuAction, 50);
+            [20, 80, 180, 350].forEach(ms => setTimeout(injectMenuAction, ms));
         }
     }, true);
 
