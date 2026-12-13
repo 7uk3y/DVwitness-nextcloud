@@ -32,9 +32,8 @@ Provides technical controls (using **FIPS 180-4 SHA-256** cryptographic hashing 
 - **Pro &amp; Enterprise:** Self-serve Pro upgrades inside Nextcloud; unlimited seals, Bring-Your-Own-S3 (BYOS), and custom integrations available at https://getdeepvault.com.
 
 **Support:** Contact [support@getdeepvault.com](mailto:support@getdeepvault.com).</description>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <licence>agpl</licence>
-    <author mail="support@getdeepvault.com" homepage="https://getdeepvault.com">DeepVault</author>
     <website>https://getdeepvault.com</website>
     <bugs>https://github.com/7uk3y/DVwitness-nextcloud/issues</bugs>
     <documentation>
@@ -45,6 +44,10 @@ Provides technical controls (using **FIPS 180-4 SHA-256** cryptographic hashing 
     <category>security</category>
     <category>integration</category>
     <bootstrap>true</bootstrap>
+    <screenshot>https://raw.githubusercontent.com/7uk3y/DVwitness-nextcloud/main/docs/screenshots/Screenshot1.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/7uk3y/DVwitness-nextcloud/main/docs/screenshots/Screenshot2.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/7uk3y/DVwitness-nextcloud/main/docs/screenshots/Screenshot3.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/7uk3y/DVwitness-nextcloud/main/docs/screenshots/Screenshot4.png</screenshot>
     <dependencies>
         <nextcloud min-version="25" max-version="35"/>
     </dependencies>
