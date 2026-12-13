@@ -34,6 +34,7 @@ Provides technical controls (using **FIPS 180-4 SHA-256** cryptographic hashing 
 **Support:** Contact [support@getdeepvault.com](mailto:support@getdeepvault.com).</description>
     <version>1.0.1</version>
     <licence>agpl</licence>
+    <author mail="support@getdeepvault.com" homepage="https://getdeepvault.com">DeepVault</author>
     <website>https://getdeepvault.com</website>
     <bugs>https://github.com/7uk3y/DVwitness-nextcloud/issues</bugs>
     <documentation>
