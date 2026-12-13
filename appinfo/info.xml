@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<info xmlns="http://nextcloud.org/schemas/appinfo" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://nextcloud.org/schemas/appinfo https://nextcloud.org/schemas/appinfo/info.xsd">
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>deepvault</id>
     <name>DeepVault Witness</name>
     <namespace>DeepVault</namespace>
